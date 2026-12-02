@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-mood="dawn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Verdant — A nature portfolio featuring parallax mountain layers, organic particle drift, mood transitions, and fluid animations." />
+  <title>Verdant — Nature Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- GPU Mood Transition Veil -->
+  <div class="mood-veil" id="mood-veil" aria-hidden="true"></div>
+
+  <!-- Ambient Floating Spores & Pollen Canvas -->
+  <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="site-header">
+    <nav class="container nav-bar" aria-label="Primary Navigation">
+      <a href="#top" class="brand">
+        <img src="assets/favicon.svg" alt="" width="28" height="28" class="brand-icon" />
+        <span class="brand-name">Verdant</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#biomes">Biomes</a></li>
+        <li><a href="#notes">Field Notes</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <div class="mood-switcher" role="group" aria-label="Atmosphere mood">
+          <button type="button" class="mood-btn is-active" data-mood="dawn">Dawn</button>
+          <button type="button" class="mood-btn" data-mood="golden">Golden</button>
+          <button type="button" class="mood-btn" data-mood="twilight">Twilight</button>
+        </div>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu container" id="mobile-menu" hidden>
+      <a href="#biomes">Biomes</a>
+      <a href="#notes">Field Notes</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero with Interactive Multi-Layer Parallax SVG -->
+    <section class="hero container" id="top">
+      <div class="hero-text">
+        <p class="eyebrow reveal-hero" style="--delay: 0ms;">Nature &amp; Landscape Portfolio</p>
+        <h1 class="hero-heading">
+          <span class="line-mask"><span class="line-inner" style="--delay: 80ms;">Quiet places,</span></span>
+          <span class="line-mask"><span class="line-inner" style="--delay: 180ms;">observed with</span></span>
+          <span class="line-mask"><span class="line-inner accent-word" style="--delay: 280ms;">living motion.</span></span>
+        </h1>
+        <p class="lead reveal-hero" style="--delay: 360ms;">
+          A clean, animated journal celebrating alpine ridges, old-growth forests, and tidal waters—crafted with zero dependencies for GitHub Pages.
+        </p>
+        <div class="hero-actions reveal-hero" style="--delay: 440ms;">
+          <a href="#biomes" class="btn btn-primary magnetic-btn"><span>Explore Biomes</span></a>
+          <a href="#notes" class="btn btn-secondary magnetic-btn"><span>Read Field Notes</span></a>
+        </div>
+      </div>
+
+      <figure class="hero-figure reveal-hero" style="--delay: 220ms;" id="hero-parallax">
+        <svg class="hero-scene" viewBox="0 0 800 560" fill="none" role="img" aria-label="Animated layered mountain and pine landscape">
+          <defs>
+            <linearGradient id="hero-sky-grad" x1="0" y1="0" x2="0" y2="560" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" class="sky-stop-top"/>
+              <stop offset="68%" class="sky-stop-mid"/>
+              <stop offset="100%" class="sky-stop-bottom"/>
+            </linearGradient>
+            <radialGradient id="hero-sun-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" class="sun-glow-core"/>
+              <stop offset="100%" class="sun-glow-edge"/>
+            </radialGradient>
+          </defs>
+
+          <rect width="800" height="560" rx="20" fill="url(#hero-sky-grad)"/>
+
+          <!-- Sun & Halo -->
+          <g class="parallax-layer" data-depth="0.12">
+            <circle cx="565" cy="150" r="115" fill="url(#hero-sun-glow)" class="sun-halo"/>
+            <circle cx="565" cy="150" r="56" class="sun-disc"/>
+          </g>
+
+          <!-- Drifting Mist Clouds -->
+          <g class="parallax-layer cloud-drift" data-depth="0.18">
+            <ellipse cx="220" cy="145" rx="95" ry="18" class="mist-band"/>
+            <ellipse cx="480" cy="210" rx="130" ry="16" class="mist-band"/>
+          </g>
+
+          <!-- Gliding Birds -->
+          <g class="birds-flight" aria-hidden="true">
+            <path d="M180 120 Q188 112 196 120 Q204 112 212 120" stroke-width="2" stroke-linecap="round" class="bird-stroke"/>
+            <path d="M225 138 Q231 132 237 138 Q243 132 249 138" stroke-width="1.7" stroke-linecap="round" class="bird-stroke"/>
+          </g>
+
+          <!-- Far Mountain Ridge -->
+          <g class="parallax-layer" data-depth="0.26">
+            <path d="M-30 335L130 232L270 305L430 192L600 285L735 218L830 265V580H-30V335Z" class="ridge-far"/>
+          </g>
+
+          <!-- Mid Mountain Ridge -->
+          <g class="parallax-layer" data-depth="0.45">
+            <path d="M-30 392L165 292L330 365L495 262L665 345L830 295V580H-30V392Z" class="ridge-mid"/>
+          </g>
+
+          <!-- Foreground Slope & Swaying Pines -->
+          <g class="parallax-layer" data-depth="0.68">
+            <path d="M-30 448C150 405 295 425 445 450C595 475 700 420 830 405V580H-30V448Z" class="slope-mid"/>
+            <g class="swaying-pines">
+              <path d="M95 438L112 372L129 438H95Z" class="pine-tree"/>
+              <path d="M138 444L152 390L166 444H138Z" class="pine-tree delay-1"/>
+              <path d="M630 434L650 360L670 434H630Z" class="pine-tree delay-2"/>
+              <path d="M675 428L691 372L707 428H675Z" class="pine-tree delay-1"/>
+            </g>
+            <path d="M-30 498C210 465 440 505 830 460V580H-30V498Z" class="slope-front"/>
+          </g>
+        </svg>
+      </figure>
+    </section>
+
+    <!-- Biomes Gallery -->
+    <section class="section container" id="biomes">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Selected Studies</p>
+          <h2>Three landscapes in motion</h2>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filter landscapes">
+          <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="mountains">Mountains</button>
+          <button type="button" class="filter-btn" data-filter="forests">Forests</button>
+          <button type="button" class="filter-btn" data-filter="waters">Waters</button>
+        </div>
+      </div>
+
+      <div class="biome-grid" id="biome-grid">
+        <article class="biome-card tilt-card" data-category="mountains" data-reveal style="--reveal-delay: 0ms;">
+          <div class="card-media">
+            <img src="assets/biome-mountains.svg" alt="Layered alpine mountain ridges at dawn" width="600" height="380" />
+            <span class="sheen" aria-hidden="true"></span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Mountains &bull; 2,400 m</p>
+            <h3>Alpine Ridges</h3>
+            <p>Crisp morning light across granite peaks, lichen fields, and high-altitude valleys.</p>
+            <button type="button" class="text-btn" data-study="alpine">Read field log &rarr;</button>
+          </div>
+        </article>
+
+        <article class="biome-card tilt-card" data-category="forests" data-reveal style="--reveal-delay: 110ms;">
+          <div class="card-media">
+            <img src="assets/biome-forest.svg" alt="Tall evergreen pines in a quiet forest" width="600" height="380" />
+            <span class="sheen" aria-hidden="true"></span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Forests &bull; Temperate</p>
+            <h3>Old-Growth Canopy</h3>
+            <p>Moss-draped cedar trunks, fern understories, and filtered rainfall beneath dense evergreens.</p>
+            <button type="button" class="text-btn" data-study="forest">Read field log &rarr;</button>
+          </div>
+        </article>
+
+        <article class="biome-card tilt-card" data-category="waters" data-reveal style="--reveal-delay: 220ms;">
+          <div class="card-media">
+            <img src="assets/biome-waters.svg" alt="Calm coastal waves beneath a soft morning sun" width="600" height="380" />
+            <span class="sheen" aria-hidden="true"></span>
+          </div>
+          <div class="card-body">
+            <p class="card-meta">Waters &bull; Tidal</p>
+            <h3>Quiet Coastlines</h3>
+            <p>Slow tidal pools, sea mist, and smooth basalt shores shaped by steady ocean swells.</p>
+            <button type="button" class="text-btn" data-study="waters">Read field log &rarr;</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Field Notes -->
+    <section class="section section-tinted" id="notes">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Principles</p>
+            <h2>Notes from the trail</h2>
+          </div>
+        </div>
+
+        <div class="notes-grid">
+          <article class="note-card" data-reveal style="--reveal-delay: 0ms;">
+            <span class="note-number">01</span>
+            <h3>Leave No Trace</h3>
+            <p>Every visit begins with respect for fragile soil crusts, nesting habitats, and unmarked trails.</p>
+            <div class="note-line" aria-hidden="true"></div>
+          </article>
+
+          <article class="note-card" data-reveal style="--reveal-delay: 120ms;">
+            <span class="note-number">02</span>
+            <h3>Seasonal Patience</h3>
+            <p>Returning to the same grove across frost, bloom, and autumn rain reveals patterns a single walk misses.</p>
+            <div class="note-line" aria-hidden="true"></div>
+          </article>
+
+          <article class="note-card" data-reveal style="--reveal-delay: 240ms;">
+            <span class="note-number">03</span>
+            <h3>Native Stewardship</h3>
+            <p>Documenting local flora supports community restoration efforts and preserves regional biodiversity.</p>
+            <div class="note-line" aria-hidden="true"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section container about-section" id="about">
+      <div class="about-box" data-reveal>
+        <p class="eyebrow">About This Portfolio</p>
+        <h2>Simple by design, animated like the outdoors.</h2>
+        <p>
+          Crafted with pure HTML, CSS, and vanilla JavaScript—featuring smooth scroll-linked mountain parallax, ambient spore physics, 3D tilt cards, and live mood transitions with zero external frameworks.
+        </p>
+        <div class="stat-strip">
+          <div class="stat-pill">
+            <strong data-count="100">0</strong><span>% Vanilla Web</span>
+          </div>
+          <div class="stat-pill">
+            <strong data-count="60">0</strong><span>FPS Motion</span>
+          </div>
+          <div class="stat-pill">
+            <strong data-count="3">0</strong><span>Live Atmospheres</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section container" id="contact">
+      <div class="contact-card" data-reveal>
+        <div>
+          <p class="eyebrow">Get in Touch</p>
+          <h2>Share a trail or say hello</h2>
+          <p class="contact-copy">
+            Have a favorite park, conservation project, or collaboration idea? Send a short note below.
+          </p>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary magnetic-btn"><span>Send Note</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Verdant</strong> &mdash; Animated Nature Portfolio</p>
+      <p class="footer-note">&copy; <span id="year">2026</span> Open-Source GitHub Portfolio</p>
+    </div>
+  </footer>
+
+  <!-- Field Study Modal -->
+  <div class="modal-backdrop" id="study-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      <p class="card-meta" id="modal-meta"></p>
+      <h3 id="modal-title"></h3>
+      <p id="modal-description"></p>
+      <ul class="modal-facts" id="modal-facts"></ul>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

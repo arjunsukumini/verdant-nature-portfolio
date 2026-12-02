@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#dfe8df"/>
+      <stop offset="65%" stop-color="#eef1e8"/>
+      <stop offset="100%" stop-color="#f6f5f0"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="560" y1="90" x2="560" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5d093"/>
+      <stop offset="100%" stop-color="#e7b676" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="560" rx="20" fill="url(#sky)"/>
+  <circle cx="565" cy="150" r="62" fill="url(#sun)"/>
+  <!-- Distant Ridge -->
+  <path d="M0 330L130 235L270 305L430 195L600 285L730 220L800 260V560H0V330Z" fill="#b8cab9"/>
+  <!-- Mid Ridge -->
+  <path d="M0 390L165 295L330 365L495 265L665 345L800 295V560H0V390Z" fill="#6f9379"/>
+  <!-- Foreground Forest Slope -->
+  <path d="M0 445C150 405 295 425 445 450C595 475 700 420 800 405V560H0V445Z" fill="#2d523d"/>
+  <path d="M0 495C210 465 440 505 800 460V560H0V495Z" fill="#1b3b2b"/>
+  <!-- Minimalist Pines -->
+  <g fill="#1b3b2b">
+    <path d="M95 435L112 375L129 435H95Z"/>
+    <path d="M138 442L152 392L166 442H138Z"/>
+    <path d="M630 432L650 362L670 432H630Z"/>
+    <path d="M675 426L691 374L707 426H675Z"/>
+  </g>
+</svg>
